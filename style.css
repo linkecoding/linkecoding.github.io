@@ -20,7 +20,7 @@ a {
 a:hover,
 b,
 h1 span,
-#about a,
+.profiles a,
 nav .active,
 .label {
   color: #285feb;
@@ -219,6 +219,20 @@ article h3 {
 #about p {
   max-width: 760px;
   margin-bottom: 16px;
+}
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-weight: 600;
+}
+.profiles a {
+  padding: 8px 0;
+}
+.profiles a:hover,
+.section-head a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 footer {
   margin-top: 44px !important;
@@ -478,6 +492,11 @@ dialog button {
   color: #285feb;
   font-size: 15px;
   font-weight: 600;
+}
+.profiles .xhs-profile,
+.section-head .xhs-profile {
+  color: #cf2146;
+  white-space: nowrap;
 }
 #xiaohongshu .art {
   align-items: center;
