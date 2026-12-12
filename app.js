@@ -1,150 +1,136 @@
 const projects = [
-  [
-    "小圆粒拼豆助手",
-    "把照片变成拼豆图纸，按色号统计用量。",
-    "从照片中提取颜色，匹配拼豆色卡并生成网格图纸。动手前可以对照库存查缺色，制作时可以在手机、平板和 Mac 上查看图纸。",
-    "微信小程序 · iOS · Mac",
-    "#ffe7ee",
-    [
-      "  xxx   xxx",
-      " xrrrx xrrrx",
-      "xrpprrxrrrrrx",
-      "xrpwprrrrrrrx",
-      "xrwprrrrrrrrx",
-      "xrrrrrrrrrrdx",
-      " xrrrrrrrrdx",
-      "  xrrrrrrdx",
-      "   xrrrrdx",
-      "    xrrdx",
-      "     xdx",
-      "      x",
+  {
+    id: "beads",
+    name: "小圆粒拼豆助手",
+    bg: "#ffe7ee",
+    tags: "微信小程序 · iOS · Mac",
+    summary:
+      "把一张猫咪照片变成能照着拼的图纸，选色卡、数豆子，再预览拼好的样子。",
+    detail:
+      "做拼豆时，屏幕上的灰色可能对应好几种实物色号。我把色卡选择放在生成图纸之前，让创作者先限定手里能用的颜色，再决定要保留多少细节。",
+    steps: [
+      [
+        "用手里的色卡配色",
+        "这张猫咪照片用了 104 × 104 的网格。选择色卡后，可以先看耳朵和胡须在网格里是否清楚，再调整尺寸。",
+      ],
+      [
+        "按色号核对用量",
+        "放大网格，逐格修改轮廓或替换颜色。打开用量与缺料清单，可以对照库存，查看每个色号还差多少颗。",
+      ],
+      [
+        "预览成品的质感",
+        "在同一张图纸上切换平面和 3D 预览。隐藏网格后，更容易判断灰白两色能不能表现出猫脸的层次。",
+      ],
     ],
-  ],
-  [
-    "即刻水印",
-    "拍照时实时预览水印，也能给相册照片加标记。",
-    "在取景时叠加时间、地点和备注，也可以从相册选图并对比原图。常用模板可以保留，下次从桌面卡片直接进入拍摄。",
-    "HarmonyOS · ArkTS",
-    "#e0efff",
-    [
-      "     xxxxx",
-      " xx xgggggx",
-      "xxxxxxxxxxxxx",
-      "xwwwgggggoowx",
-      "xgggxxxxxgggx",
-      "xxxxtbbbtxxxx",
-      "xttxbaabtxttx",
-      "xttxbawbtxttx",
-      "xttxtbbbtxttx",
-      "xgggxxxxxgggx",
-      "xwwgggggggggx",
-      " xxxxxxxxxxx",
+  },
+  {
+    id: "watermark",
+    name: "即刻水印",
+    bg: "#e0efff",
+    tags: "HarmonyOS · ArkTS · 元服务",
+    summary: "给相册里的照片加标记，或在拍摄时直接记录时间、地点和现场备注。",
+    detail:
+      "工程巡检时，拍完一组照片再回忆每张拍在哪里，很容易弄混。我把已有照片和现场拍摄做成两个入口，拍摄时可以先检查文字的位置和可读性。",
+    steps: [
+      [
+        "给已有照片加水印",
+        "从相册选图后，可以调整文字和样式，再对照原图检查遮挡。开启记忆功能，下次就能接着用上次的设置。",
+      ],
+      [
+        "拍摄前先看效果",
+        "工作打卡、工程巡检和生活记录各有一个预设标题。选好后先看示意效果，也可以把标题改成当天的任务。",
+      ],
+      [
+        "决定留下哪些信息",
+        "日期、地点和经纬度可以分别设置。现场背景太杂时，打开增强底色，让浅色文字更容易辨认。",
+      ],
     ],
-  ],
-  [
-    "NTools",
-    "在浏览器里压缩、转换和拼接图片。",
-    "围绕图片处理做了 11 个在线工具，涵盖尺寸调整、格式转换、视频处理和开发辅助等任务。支持中英文切换，大部分图片操作在浏览器本地完成。",
-    "Next.js · React · TypeScript",
-    "#fff1d4",
-    [
-      "    xxxxx",
-      "   xtgggtx",
-      "   xx   xx",
-      " xxxxxxxxxxx",
-      "xwyyyyyyyyyox",
-      "xyoooooooooox",
-      "xxxxxgggxxxxx",
-      "xtttxwwwxtttx",
-      "xoooxgggxooox",
-      "xoooxxxxxooox",
-      "xdddddddddddx",
-      " xxxxxxxxxxx",
+  },
+  {
+    id: "tools",
+    name: "NTools",
+    bg: "#fff1d4",
+    tags: "Next.js · React · TypeScript",
+    summary:
+      "把图片压缩、格式转换、线稿提取等 11 个工具放在一起，常用图片处理可在浏览器本地完成。",
+    detail:
+      "我经常需要在发布前处理项目截图。NTools 把选文件、调参数、看效果和下载放在同一个页面里。下面用乡味地图的一张菜品页演示两种不同的处理方式。",
+    steps: [
+      [
+        "按任务找工具",
+        "首页可以搜“压缩”或“转线稿”，也能按图片、视频等类别浏览。中英文界面使用相同的操作顺序。",
+      ],
+      [
+        "对比压缩前后",
+        "拿兰州酿皮这页做测试，切换原图和处理结果，重点检查正文小字和食物纹理。满意后再下载，批量处理时也能一次导出。",
+      ],
+      [
+        "提取画面轮廓",
+        "同一张截图转为线稿时，调整边缘强度和线条粗细，观察哪些细节被保留。需要继续编辑路径时，可以导出 SVG。",
+      ],
     ],
-  ],
-  [
-    "乡味地图",
-    "在异乡按家乡口味找餐馆的交互原型。",
-    "选好所在城市和家乡，再按菜名、地区和人均消费筛选。可以在地图与列表之间切换，收藏感兴趣的店。原型使用虚构餐馆数据演示杭州的甘肃风味。",
-    "微信小程序 · 云开发",
-    "#ddf8ed",
-    [
-      "    xxxxx",
-      "   xrrrrrx",
-      "  xrpwwrrrx",
-      "  xrwxxxrrx",
-      "  xrrxwxrrx",
-      "  xrrxxxrrx",
-      "   xrrrrrx",
-      "    xrrrx",
-      "     xrx",
-      "      x",
-      "   xxxxxxx",
-      "  xeeeeeeex",
-      "   xxxxxxx",
+    link: "https://ntools.top/zh-CN/",
+  },
+  {
+    id: "taste",
+    name: "乡味地图",
+    bg: "#ddf8ed",
+    tags: "微信小程序 · 云开发 · 交互原型",
+    summary:
+      "从一道想吃的家乡菜出发，在现在生活的城市里找餐馆。以杭州的甘肃风味为例。",
+    detail:
+      "人在杭州，突然想吃兰州酿皮，却未必知道该搜哪家店。我把“我在”和“家乡味”拆成两个选择，让人可以先挑菜，再看哪里有得吃。原型中的商户、地址和价格均为虚构示例。",
+    steps: [
+      [
+        "先选城市和口味",
+        "把城市设为杭州，家乡味选甘肃。可以直接搜菜名，也可以在推荐列表里找熟悉的味道。",
+      ],
+      [
+        "从一道菜找店",
+        "点开兰州酿皮，先看原料和口感，再往下看哪些店供应这道菜。即使记不清店名，也能从菜品进入。",
+      ],
+      [
+        "决定去哪家吃",
+        "以另一家面馆为例，详情页把人均价格、推荐理由和招牌菜放在一起。感兴趣的店可以收藏，方便下次再找。",
+      ],
     ],
-  ],
+  },
 ];
-const colors = {
-  x: "#242848",
-  r: "#ff5168",
-  p: "#ffa2aa",
-  w: "#fffef4",
-  d: "#cb394e",
-  g: "#a8b4cc",
-  t: "#46557a",
-  b: "#437aff",
-  a: "#83dfff",
-  o: "#ff9134",
-  y: "#ffcf46",
-  e: "#54dca5",
-};
 const dialog = document.querySelector("dialog");
-projects.forEach(([name, summary, detail, tags, bg, rows], index) => {
+const box = dialog.querySelector("div");
+const zoom = document.createElement("dialog");
+zoom.className = "zoom";
+zoom.setAttribute("aria-label", "查看大图");
+document.body.append(zoom);
+for (const project of projects) {
+  const { id, name, bg, tags, summary, detail, steps, link } = project;
+  const src = (i) => "screens/" + id + "-" + i + ".webp";
   const card = document.createElement("button");
   card.className = "card";
-  const render = (el, description) => {
-    el.innerHTML =
-      '<div class="art" style="--bg:' +
-      bg +
-      '"><canvas></canvas></div><div class="info"><h3>' +
-      name +
-      "</h3><p>" +
-      description +
-      '</p><div class="tags">' +
-      tags +
-      "</div></div>";
-    const pixel = paint(el.querySelector("canvas"), 48, 48);
-    rows.forEach((row, y) =>
-      [...row].forEach((c, x) => {
-        if (colors[c]) {
-          const u = x * 3 + 5,
-            v = y * 3 + 5;
-          pixel(u, v, 3, 3, colors[c]);
-          if (!index) {
-            pixel(u + 1, v + 1, 1, 1, "#61173077");
-            pixel(u, v, 1, 1, "#ffffff55");
-          }
-        }
-      }),
-    );
-  };
-  render(card, summary);
+  card.setAttribute("aria-label", "查看" + name + "项目详情与截图");
+  card.innerHTML = `<div class="art" style="--bg:${bg}">${steps.map((_, i) => `<img loading="lazy" alt="" src="${src(i)}">`).join("")}</div>
+ <div class="info"><h3>${name}</h3><p>${summary}</p><div class="tags">${tags}</div><strong>查看项目与截图 →</strong></div>`;
   card.onclick = () => {
-    const box = dialog.querySelector("div");
-    render(box, detail);
-    if (index === 2)
-      box
-        .querySelector(".info")
-        .insertAdjacentHTML(
-          "beforeend",
-          '<a href="https://ntools.top/">打开 NTools ↗</a>',
-        );
+    box.innerHTML = `<div class="intro"><h3>${name}</h3><p>${detail}</p>${link ? '<a href="' + link + '" target="_blank" rel="noopener">打开 NTools ↗</a>' : ""}</div>
+ <div class="steps">${steps.map(([title, text], i) => `<section><button class="shot" aria-label="放大截图 · ${title}"><img src="${src(i)}" alt="${name} · ${title}"></button><h4><b>0${i + 1}</b> ${title}</h4><p>${text}</p></section>`).join("")}</div>`;
+    box.querySelectorAll(".shot").forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          zoom.replaceChildren(btn.querySelector("img").cloneNode());
+          zoom.insertAdjacentHTML(
+            "afterbegin",
+            '<button aria-label="关闭大图">×</button>',
+          );
+          zoom.showModal();
+        }),
+    );
     dialog.setAttribute("aria-label", name);
     dialog.showModal();
+    dialog.scrollTop = 0;
   };
   document.querySelector(".grid").append(card);
-});
+}
+zoom.onclick = () => zoom.close();
 dialog.querySelector("button").onclick = () => dialog.close();
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close();

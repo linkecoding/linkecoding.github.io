@@ -192,10 +192,6 @@ h2:before {
   background-image: radial-gradient(#35446320 1px, transparent 1px);
   background-size: 16px 16px;
 }
-.art canvas {
-  image-rendering: pixelated;
-  width: 128px;
-}
 .info {
   padding: 22px;
 }
@@ -203,10 +199,6 @@ h3 {
   margin: 0 0 8px;
   font-size: 21px;
   color: #142444;
-}
-.card h3:after {
-  content: "↗";
-  float: right;
 }
 .info p,
 article {
@@ -239,12 +231,12 @@ dialog {
   padding: 0;
   border-radius: 16px;
   color: inherit;
-  width: min(90%, 500px);
+  width: min(94%, 1020px);
 }
 dialog::backdrop {
   background: #12224788;
 }
-dialog button {
+dialog > button {
   position: absolute;
   right: 14px;
   top: 14px;
@@ -348,4 +340,132 @@ dialog a {
 }
 .card p {
   flex: 1;
+}
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.art {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  height: clamp(180px, 21vw, 265px);
+  padding-top: 22px;
+}
+.art img {
+  width: 33%;
+  border: 4px solid #202c42;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px #1e395133;
+}
+.art img:first-child {
+  transform: translate(10%, 28px) rotate(-7deg);
+}
+.art img:nth-child(2) {
+  z-index: 1;
+}
+.art img:last-child {
+  transform: translate(-10%, 28px) rotate(7deg);
+}
+.info strong {
+  color: #275be2;
+  font-size: 15px;
+  margin-top: 16px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  overscroll-behavior: contain;
+  max-height: 92dvh;
+}
+dialog > button {
+  position: sticky;
+  float: right;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  box-shadow: 0 1px 10px #162a4b24;
+  color: inherit;
+}
+dialog button {
+  cursor: pointer;
+}
+.intro {
+  padding: 26px 52px 22px 32px;
+}
+.intro h3 {
+  font-size: 26px;
+}
+.intro p {
+  font-size: 16px;
+}
+.steps {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #f4f7fc;
+  padding: 26px 32px 36px;
+  gap: 28px;
+}
+.shot {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+  display: block;
+  margin: auto;
+}
+.shot img {
+  display: block;
+  height: min(43vh, 408px);
+  max-width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 4px 16px #20385818;
+  object-fit: contain;
+}
+.steps h4 {
+  font-size: 18px;
+  margin: 18px 0 6px;
+}
+.steps b {
+  font: 700 16px monospace;
+  margin-right: 4px;
+}
+.steps p {
+  font-size: 15px;
+}
+.zoom {
+  width: fit-content;
+  max-width: 96vw;
+}
+.zoom img {
+  display: block;
+  width: min(95vw, 510px);
+  cursor: zoom-out;
+}
+.zoom button {
+  margin-bottom: -38px;
+}
+@media (max-width: 740px) {
+  .grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .art {
+    height: clamp(180px, 56vw, 280px);
+  }
+  .steps {
+    padding: 24px;
+  }
+  .intro {
+    padding: 22px;
+  }
+  .intro h3 {
+    font-size: 21px;
+  }
+  .shot img {
+    height: auto;
+    width: min(100%, 250px);
+  }
 }
