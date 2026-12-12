@@ -469,3 +469,63 @@ dialog button {
     width: min(100%, 250px);
   }
 }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.section-head a {
+  color: #285feb;
+  font-size: 15px;
+  font-weight: 600;
+}
+#xiaohongshu .art {
+  align-items: center;
+  padding: 0;
+  height: clamp(225px, 24vw, 312px);
+}
+#xiaohongshu .art img {
+  border: 2px solid white;
+  border-radius: 8px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: 50% 40%;
+  width: 32%;
+}
+#xiaohongshu .art img:first-child {
+  transform: translate(9%, 5%) rotate(-9deg);
+}
+#xiaohongshu .art img:last-child {
+  transform: translate(-9%, 5%) rotate(9deg);
+}
+#xiaohongshu .art img:nth-child(2) {
+  transform: scale(1.09);
+}
+#xiaohongshu .card:nth-child(3) img {
+  object-position: center 67%;
+}
+#xiaohongshu .card:nth-child(5) img:first-child {
+  order: 1;
+  transform: scale(1.09);
+  z-index: 1;
+}
+#xiaohongshu .card:nth-child(5) img:nth-child(2) {
+  transform: translate(9%, 5%) rotate(-9deg);
+  z-index: 0;
+}
+#xiaohongshu .card:nth-child(5) img:last-child {
+  order: 2;
+}
+@media (min-width: 741px) {
+  #xiaohongshu .card:last-child {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+@media (max-width: 740px) {
+  #xiaohongshu .art {
+    height: clamp(178px, 53vw, 330px);
+  }
+}
