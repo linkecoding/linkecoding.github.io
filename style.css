@@ -504,26 +504,6 @@ dialog button {
 #xiaohongshu .card:nth-child(3) img {
   object-position: center 67%;
 }
-#xiaohongshu .card:nth-child(5) img:first-child {
-  order: 1;
-  transform: scale(1.09);
-  z-index: 1;
-}
-#xiaohongshu .card:nth-child(5) img:nth-child(2) {
-  transform: translate(9%, 5%) rotate(-9deg);
-  z-index: 0;
-}
-#xiaohongshu .card:nth-child(5) img:last-child {
-  order: 2;
-}
-@media (min-width: 741px) {
-  #xiaohongshu .card:last-child {
-    grid-column: span 2;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-}
 @media (max-width: 740px) {
   #xiaohongshu .art {
     height: clamp(178px, 53vw, 330px);
