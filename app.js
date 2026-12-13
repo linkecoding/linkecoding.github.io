@@ -95,6 +95,31 @@ const projects = [
       ],
     ],
   },
+  {
+    id: "hydra",
+    name: "吨吨喝水",
+    tags: "macOS · SwiftUI · 菜单栏应用",
+    cover: "screens/hydra-cover.webp",
+    video: "media/hydra.mp4",
+    summary:
+      "喝完一杯，点一下 Mac 菜单栏里的水滴。记下这杯水，顺手看看今天还差多少。",
+    detail:
+      "写代码时，我希望记一杯水和看一眼时间一样简单。于是我把常用杯量、今日进度和下次提醒都放进菜单栏，想回顾一周的记录时再打开趋势图。无需登录，记录保存在本机。",
+    steps: [
+      [
+        "一杯水，点一下",
+        "把常用的杯子容量设成快捷选项。比如喝完 250 毫升，点一次就能看到今日总量从 600 变成 850 毫升。",
+      ],
+      [
+        "让提醒跟着作息走",
+        "设好起床和休息时间，再选提醒间隔与次数上限。碰上会议，可以让它稍后再提醒。",
+      ],
+      [
+        "回看饮水节奏",
+        "在日、周、月、年视图之间切换，查看每天的饮水量和每一笔记录。想自己做统计，也可以导出 CSV。",
+      ],
+    ],
+  },
 ];
 const miniTools = [
   {
@@ -199,19 +224,27 @@ zoom.className = "zoom";
 zoom.setAttribute("aria-label", "查看大图");
 document.body.append(zoom);
 for (const project of [...projects, ...miniTools]) {
-  const { id, name, bg, tags, summary, detail, steps, link } = project;
+  const { id, name, bg, tags, summary, detail, steps, link, cover, video } =
+    project;
   const src = (i) => "screens/" + id + "-" + i + ".webp";
   const card = document.createElement("button");
-  card.className = "card";
+  card.className = cover ? "card feature" : "card";
+  card.id = id;
   card.setAttribute("aria-label", "查看" + name + "项目详情与截图");
-  card.innerHTML = `<div class="art" style="--bg:${bg}">${steps.map((_, i) => `<img loading="lazy" alt="" src="${src(i)}">`).join("")}</div>
- <div class="info"><h3>${name}</h3><p>${summary}</p><div class="tags">${tags}</div><strong>查看项目与截图 →</strong></div>`;
+  const preview = cover
+    ? `<img class="cover" loading="lazy" alt="" src="${cover}">`
+    : `<div class="art" style="--bg:${bg}">${steps.map((_, i) => `<img loading="lazy" alt="" src="${src(i)}">`).join("")}</div>`;
+  card.innerHTML = `${preview}<div class="info"><h3>${name}</h3><p>${summary}</p><div class="tags">${tags}</div><strong>${video ? "观看 15 秒演示与截图" : "查看项目与截图"} →</strong></div>`;
   card.onclick = () => {
+    dialog.classList.toggle("wide-shots", Boolean(cover));
     box.innerHTML = `<div class="intro"><h3>${name}</h3><p>${detail}</p>${link ? '<a href="' + link + '" target="_blank" rel="noopener">打开 NTools ↗</a>' : ""}</div>
+ ${video ? `<video controls playsinline preload="none" aria-label="${name}功能演示" poster="${cover}" src="${video}"></video>` : ""}
  <div class="steps">${steps.map(([title, text], i) => `<section><button class="shot" aria-label="放大截图 · ${title}"><img src="${src(i)}" alt="${name} · ${title}"></button><h4><b>0${i + 1}</b> ${title}</h4><p>${text}</p></section>`).join("")}</div>`;
     box.querySelectorAll(".shot").forEach(
       (btn) =>
         (btn.onclick = () => {
+          box.querySelector("video")?.pause();
+          zoom.classList.toggle("wide-shots", Boolean(cover));
           zoom.replaceChildren(btn.querySelector("img").cloneNode());
           zoom.insertAdjacentHTML(
             "afterbegin",
@@ -230,6 +263,7 @@ for (const project of [...projects, ...miniTools]) {
     )
     .append(card);
 }
+dialog.onclose = () => box.querySelector("video")?.pause();
 zoom.onclick = () => zoom.close();
 dialog.querySelector("button").onclick = () => dialog.close();
 dialog.onclick = (e) => {

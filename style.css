@@ -528,3 +528,35 @@ dialog button {
     height: clamp(178px, 53vw, 330px);
   }
 }
+.feature .cover,
+dialog video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+@media (min-width: 741px) {
+  .card.feature {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .feature .cover {
+    height: 100%;
+    min-width: 0;
+    object-fit: contain;
+    background: #eafaff;
+  }
+}
+dialog video {
+  max-width: 640px;
+  margin: 0 auto 26px;
+}
+.wide-shots .shot img {
+  height: auto;
+  width: 100%;
+}
+.zoom.wide-shots img {
+  width: min(95vw, 1400px);
+}
