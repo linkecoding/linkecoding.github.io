@@ -560,3 +560,44 @@ dialog video {
 .zoom.wide-shots img {
   width: min(95vw, 1400px);
 }
+.preview-media {
+  position: relative;
+  min-width: 0;
+  align-self: stretch;
+}
+.duration {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1;
+  background: #0d203ddd;
+  color: white;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font: 600 14px/1.6 system-ui;
+  font-variant-numeric: tabular-nums;
+}
+.portrait-intro video {
+  aspect-ratio: 9/16;
+  width: min(88%, 32vh, 335px);
+  object-fit: contain;
+  background: #10192c;
+  border-radius: 14px;
+}
+@media (min-width: 741px) {
+  .portrait-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1fr;
+    align-items: center;
+    padding: 24px 4%;
+  }
+  .portrait-intro video {
+    grid-column: 1;
+    grid-row: 1;
+    margin: auto;
+  }
+  .portrait-intro .intro {
+    grid-column: 2;
+    padding: 12px 30px 12px 0;
+  }
+}

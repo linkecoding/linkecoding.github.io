@@ -25,6 +25,12 @@ const projects = [
   },
   {
     id: "watermark",
+    video: {
+      src: "media/watermark.mp4",
+      poster: "screens/watermark-cover.jpg",
+      duration: 20,
+      portrait: true,
+    },
     name: "即刻水印",
     bg: "#e0efff",
     tags: "HarmonyOS · ArkTS · 元服务",
@@ -100,7 +106,7 @@ const projects = [
     name: "吨吨喝水",
     tags: "macOS · SwiftUI · 菜单栏应用",
     cover: "screens/hydra-cover.webp",
-    video: "media/hydra.mp4",
+    video: { src: "media/hydra.mp4", duration: 15 },
     summary:
       "喝完一杯，点一下 Mac 菜单栏里的水滴。记下这杯水，顺手看看今天还差多少。",
     detail:
@@ -234,11 +240,14 @@ for (const project of [...projects, ...miniTools]) {
   const preview = cover
     ? `<img class="cover" loading="lazy" alt="" src="${cover}">`
     : `<div class="art" style="--bg:${bg}">${steps.map((_, i) => `<img loading="lazy" alt="" src="${src(i)}">`).join("")}</div>`;
-  card.innerHTML = `${preview}<div class="info"><h3>${name}</h3><p>${summary}</p><div class="tags">${tags}</div><strong>${video ? "观看 15 秒演示与截图" : "查看项目与截图"} →</strong></div>`;
+  const media = video
+    ? `<div class="preview-media">${preview}<span class="duration">▶ 0:${video.duration}</span></div>`
+    : preview;
+  card.innerHTML = `${media}<div class="info"><h3>${name}</h3><p>${summary}</p><div class="tags">${tags}</div><strong>${video ? `观看 ${video.duration} 秒演示与截图` : "查看项目与截图"} →</strong></div>`;
   card.onclick = () => {
     dialog.classList.toggle("wide-shots", Boolean(cover));
-    box.innerHTML = `<div class="intro"><h3>${name}</h3><p>${detail}</p>${link ? '<a href="' + link + '" target="_blank" rel="noopener">打开 NTools ↗</a>' : ""}</div>
- ${video ? `<video controls playsinline preload="none" aria-label="${name}功能演示" poster="${cover}" src="${video}"></video>` : ""}
+    box.innerHTML = `<div class="${video?.portrait ? "portrait-intro" : "overview"}"><div class="intro"><h3>${name}</h3><p>${detail}</p>${link ? '<a href="' + link + '" target="_blank" rel="noopener">打开 NTools ↗</a>' : ""}</div>
+ ${video ? `<video controls playsinline preload="none" aria-label="${name}功能演示" poster="${video.poster || cover}" src="${video.src}"></video>` : ""}</div>
  <div class="steps">${steps.map(([title, text], i) => `<section><button class="shot" aria-label="放大截图 · ${title}"><img src="${src(i)}" alt="${name} · ${title}"></button><h4><b>0${i + 1}</b> ${title}</h4><p>${text}</p></section>`).join("")}</div>`;
     box.querySelectorAll(".shot").forEach(
       (btn) =>
